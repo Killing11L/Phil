@@ -62,6 +62,12 @@ INSTALLED_APPS = [
     "dvadmin.system",
 ]
 
+MY_APP = [
+    "phil",
+]
+
+INSTALLED_APPS += MY_APP
+
 MIDDLEWARE = [
     "dvadmin.utils.middleware.HealthCheckMiddleware",
     "django.middleware.security.SecurityMiddleware",
