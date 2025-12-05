@@ -37,6 +37,8 @@ from dvadmin.system.views.login import (
 from dvadmin.system.views.system_config import InitSettingsViewSet
 from dvadmin.utils.swagger import CustomOpenAPISchemaGenerator
 
+from django.contrib import admin
+
 # =========== 初始化系统配置 =================
 dispatch.init_system_config()
 dispatch.init_dictionary()
@@ -121,6 +123,7 @@ urlpatterns = (
             path('web/<path:filename>', serve_web_files, name='serve_web_files'),
             # sse
             path('sse/', sse_view, name='sse'),
+            path("admin/", admin.site.urls),
         ]
         + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
         + static(settings.STATIC_URL, document_root=settings.STATIC_URL)

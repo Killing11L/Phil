@@ -1,11 +1,11 @@
-# backend/phil/serializers.py
-from rest_framework import serializers
-from .models import Product
+from rest_framework import serializers # DRF 提供的数据校验工具
+from .models import Order, TruckService # 用来操作的数据库
 
-class ProductSerializer(serializers.ModelSerializer):
-    """商品序列化器"""
-    
+class OrderCreateSerializer(serializers.ModelSerializer):
+    """
+    下单时使用的序列化器：负责验证前端数据
+    """
+
     class Meta:
-        model = Product
-        fields = '__all__'  # 包含所有字段
-        # 或者明确指定：fields = ['id', 'name', 'description', 'price', 'stock', 'is_active']
+        model = Order
+        fields = ["service", "total_amount"]
